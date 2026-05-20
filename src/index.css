@@ -1,0 +1,519 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #FAFAF8;
+    color: #1f2937;
+    line-height: 1.6;
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 80px;
+    background-color: white;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+header img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+
+header h1 {
+    font-weight: 600;
+    font-size: 1.75rem;
+    margin: 0;
+    color: #141413;
+    letter-spacing: -0.02em;
+}
+
+/* Main Layout */
+main {
+    padding: 32px 20px 60px;
+}
+
+.container {
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+/* Ingredient Form */
+.add-ingredient-form {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.add-ingredient-form input {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 0.95rem;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 10px;
+    background: white;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    font-family: inherit;
+}
+
+.add-ingredient-form input:focus {
+    border-color: #D17557;
+    box-shadow: 0 0 0 3px rgba(209, 117, 87, 0.15);
+}
+
+.add-ingredient-form input::placeholder {
+    color: #9ca3af;
+}
+
+.add-ingredient-form button {
+    padding: 12px 24px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #FAFAF8;
+    background: #141413;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    font-family: inherit;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.add-ingredient-form button::before {
+    content: "+";
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+.add-ingredient-form button:hover {
+    background: #2a2a28;
+}
+
+.add-ingredient-form button:active {
+    transform: scale(0.97);
+}
+
+/* Autocomplete Dropdown */
+.input-wrapper {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+.input-wrapper input {
+    width: 100%;
+}
+
+.suggestions-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin-top: 4px;
+    padding: 6px;
+    list-style: none;
+    background: white;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    z-index: 50;
+    max-height: 280px;
+    overflow-y: auto;
+    animation: fadeIn 0.15s ease-out;
+}
+
+.suggestions-dropdown li {
+    padding: 10px 14px;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    color: #374151;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+.suggestions-dropdown li:hover,
+.suggestions-dropdown li.active {
+    background-color: #F0EFEB;
+    color: #141413;
+}
+
+/* Warning */
+.warning-container {
+    padding: 14px 20px;
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-radius: 10px;
+    color: #b45309;
+    font-size: 0.9rem;
+    text-align: center;
+    margin-bottom: 16px;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.warning-container p {
+    margin: 0;
+}
+
+/* Ingredients Section */
+.ingredients-section {
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.ingredients-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.ingredients-header h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0;
+    color: #141413;
+}
+
+.clear-all-btn {
+    background: none;
+    border: none;
+    color: #9ca3af;
+    font-size: 0.85rem;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: color 0.2s, background 0.2s;
+    font-family: inherit;
+}
+
+.clear-all-btn:hover {
+    color: #ef4444;
+    background: #fef2f2;
+}
+
+/* Ingredient Chips */
+.ingredients-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+    min-height: 40px;
+}
+
+.ingredient-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: white;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    color: #374151;
+    font-weight: 500;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    animation: chipIn 0.3s ease-out;
+}
+
+@keyframes chipIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.ingredient-chip:hover {
+    border-color: #D17557;
+    box-shadow: 0 2px 8px rgba(209, 117, 87, 0.1);
+}
+
+.chip-remove-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    margin-left: 2px;
+    border: none;
+    background: none;
+    color: #9ca3af;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: color 0.2s, background 0.2s;
+}
+
+.chip-remove-btn svg {
+    width: 12px;
+    height: 12px;
+}
+
+.chip-remove-btn:hover {
+    color: #ef4444;
+    background: #fef2f2;
+}
+
+/* Progress */
+.progress-bar-container {
+    width: 100%;
+    height: 6px;
+    background: #e5e7eb;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #D17557, #e89672);
+    border-radius: 3px;
+    transition: width 0.4s ease;
+}
+
+.progress-text {
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin: 0 0 24px;
+    text-align: center;
+}
+
+/* Get Recipe Container */
+.get-recipe-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    border-radius: 12px;
+    background: #F0EFEB;
+    margin-top: 24px;
+    transition: all 0.3s ease;
+}
+
+.get-recipe-container.disabled {
+    opacity: 0.6;
+}
+
+.get-recipe-container h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin: 0 0 4px;
+    color: #141413;
+}
+
+.get-recipe-container p {
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin: 0;
+}
+
+.get-recipe-container button {
+    padding: 10px 20px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #FAFAF8;
+    background: #D17557;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    font-family: inherit;
+    white-space: nowrap;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.get-recipe-container button:hover:not(:disabled) {
+    background: #b95c3e;
+}
+
+.get-recipe-container button:active:not(:disabled) {
+    transform: scale(0.96);
+}
+
+.get-recipe-container button:disabled {
+    background: #d1d5db;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* Loading & Error */
+.loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 48px 20px;
+    color: #6b7280;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid #e5e7eb;
+    border-top-color: #D17557;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.error-container {
+    padding: 16px 20px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    color: #dc2626;
+    font-size: 0.9rem;
+    text-align: center;
+    margin-top: 16px;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.error-container p {
+    margin: 0;
+}
+
+/* Recipe Card */
+.recipe-card {
+    margin-top: 32px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.recipe-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 24px 28px 0;
+}
+
+.recipe-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F0EFEB;
+    border-radius: 10px;
+    color: #D17557;
+    flex-shrink: 0;
+}
+
+.recipe-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.recipe-header h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 0;
+    color: #141413;
+}
+
+.recipe-content {
+    padding: 20px 28px 28px;
+    color: #475467;
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+.recipe-content h1,
+.recipe-content h2,
+.recipe-content h3 {
+    color: #141413;
+    margin-top: 24px;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.recipe-content h1 { font-size: 1.5rem; }
+.recipe-content h2 { font-size: 1.25rem; }
+.recipe-content h3 { font-size: 1.1rem; }
+
+.recipe-content ul,
+.recipe-content ol {
+    padding-left: 20px;
+    margin-bottom: 16px;
+}
+
+.recipe-content ul li,
+.recipe-content ol li {
+    margin-bottom: 8px;
+    padding-left: 4px;
+}
+
+.recipe-content p {
+    margin-bottom: 12px;
+}
+
+.recipe-content strong {
+    color: #374151;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    main {
+        padding: 24px 16px 40px;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    .add-ingredient-form {
+        flex-direction: column;
+    }
+
+    .add-ingredient-form button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .get-recipe-container {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .get-recipe-container button {
+        width: 100%;
+    }
+
+    .recipe-content, .recipe-header {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+}
